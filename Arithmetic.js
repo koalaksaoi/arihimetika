@@ -34,4 +34,19 @@ function divide(a, b) {
     return a / b;
 }
 
-module.exports = { add, subtract, multiply, divide };
+function calculate(operation, a, b) {
+    const operations = {
+        add,
+        subtract,
+        multiply,
+        divide
+    };
+
+    if (typeof operation !== "string" || !Object.prototype.hasOwnProperty.call(operations, operation)) {
+        return "Ошибка: неизвестная операция.";
+    }
+
+    return operations[operation](a, b);
+}
+
+module.exports = { add, subtract, multiply, divide, calculate };
